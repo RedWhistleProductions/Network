@@ -20,7 +20,7 @@ The generated portable ZIP is an overlay for an existing Appeal folder. It
 contains:
 
 ```text
-Resources/Modules/Network/Network.dll
+Modules/Network/Network.dll
 Resources/Appeal/Network/*.Appeal
 ```
 

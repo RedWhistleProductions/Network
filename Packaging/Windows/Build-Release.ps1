@@ -28,7 +28,7 @@ if(Test-Path -LiteralPath $Archive) {
     Remove-Item -LiteralPath $Archive -Force
 }
 
-$ModuleDestination = Join-Path $Stage 'Resources\Modules\Network'
+$ModuleDestination = Join-Path $Stage 'Modules\Network'
 $ScriptDestination = Join-Path $Stage 'Resources\Appeal\Network'
 New-Item -ItemType Directory -Path $ModuleDestination,$ScriptDestination -Force | Out-Null
 

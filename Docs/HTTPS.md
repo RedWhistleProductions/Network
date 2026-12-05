@@ -12,7 +12,7 @@ Network Server
 Print (Network Is_Server_Running)
 ```
 
-Check Configure_TLS before starting, as in `Resources/Appeal/Examples/Network/HTTPS_Server.Appeal`. The full example disables other default listeners and exposes only HTTPS. Existing HTTP remains available unless disabled; configure a different port if serving both. `Configure`/`Disable` endpoint changes apply at the next server restart.
+Check Configure_TLS before starting, as in `Resources/Examples/Network_Examples/Appeal/Examples/Network/HTTPS_Server.Appeal`. The full example disables other default listeners and exposes only HTTPS. Existing HTTP remains available unless disabled; configure a different port if serving both. `Configure`/`Disable` endpoint changes apply at the next server restart.
 
 New script APIs:
 
@@ -30,7 +30,7 @@ The TLS listener is nonblocking, with at most 32 active connections, 64 KiB requ
 For development only:
 
 ```text
-python Resources/Modules/Appeal_Module_Network/Appeal_SDL2_Network/Packaging/Create_Development_Certificate.py
+python Plugins/Network/Appeal_SDL2_Network/Packaging/Create_Development_Certificate.py
 Appeal.exe Examples/Network/HTTPS_Server
 ```
 
@@ -39,10 +39,10 @@ The helper needs the OpenSSL CLI (it finds the copy bundled with Git for Windows
 ## Build
 
 ```text
-python Resources/Modules/Appeal_Module_Network/Appeal_SDL2_Network/Packaging/Install_MbedTLS.py
-make -C Resources/Modules/Appeal_Module_Network -f Makefile
-make -C Resources/Modules/Appeal_Module_Network/Test -f Makefile
-make -C Resources/Modules/Appeal_Module_Network/Appeal_SDL2_Network -f Makefile
+python Plugins/Network/Appeal_SDL2_Network/Packaging/Install_MbedTLS.py
+make -C Modules/Appeal_Module_Network -f Makefile
+make -C Modules/Appeal_Module_Network/Test -f Makefile
+make -C Plugins/Network/Appeal_SDL2_Network -f Makefile
 ```
 
 The installer pins Mbed TLS 3.6.7 LTS, verifies release SHA-256 and GitHub's digest when provided, keeps the source/license/provenance, and builds static libraries using its portable vendor Makefile. Python, GNU make, gcc, and ar are needed. Libraries live in `.deps/mbedtls/lib/windows` (or linux/darwin); no new TLS runtime DLL is required. Keep the public headers and libraries from the same version. See https://mbed-tls.readthedocs.io/en/latest/kb/how-to/mbedtls-tutorial/ for the library's API.
